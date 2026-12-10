@@ -3,7 +3,7 @@ function cfg = getDefaultConfig()
     
     %% --- IO (入出力) 設定 ---
     cfg.io.outputDirectory = fullfile('data', 'output');
-    cfg.io.outputFormat    = "both"; % 出力形式: "bin", "csv", または "both"
+    cfg.io.outputFormat    = "csv"; % 出力形式: "bin", "csv", または "both"
     
     %% --- 画像・ペイロード設定 ---
     cfg.image.numberOfFrames = 1000;         % 送信する総フレーム（画像）数
@@ -16,7 +16,7 @@ function cfg = getDefaultConfig()
     cfg.image.invertPixelCodes  = false;     % "pixelSymbol" モード専用
     
     % 圧縮・ペイロード順序
-    cfg.image.compressionBits         = 1;       % 1..8 (2なら4階調)
+    cfg.image.compressionBits         = 2;       % 1..8 (2なら4階調)
     cfg.image.binaryThreshold         = 0.5;     % compressionBits == 1 の場合に使用
     cfg.image.payloadBitOrder         = "msb";   % "msb" または "lsb" ("serialNrz"用)
     cfg.image.useConvolutionReorder   = true;    % true: 2x2畳み込み用27行順序, false: 通常のラスタ順序
@@ -27,7 +27,7 @@ function cfg = getDefaultConfig()
     
     %% --- 信号・通信レート設定 ---
     cfg.signal.outputMode = "pixelSymbol";       % "serialNrz" または "pixelSymbol"
-    cfg.signal.symbolRateHz = 8e9;               % 受信側のシンボルレート
+    cfg.signal.symbolRateHz = 2e9;               % 受信側のシンボルレート
     cfg.signal.awgSampleRateHz = 64e9;           % M8195Aのサンプルレート
     cfg.signal.requireIntegerSamplesPerSymbol = true;
     
@@ -40,7 +40,7 @@ function cfg = getDefaultConfig()
 
     % プレアンブル設定
     cfg.signal.superPreambleOrder = 13;          % 8191 symbols/bits
-    cfg.signal.preambleRepeats = 8;
+    cfg.signal.preambleRepeats = 1;
     cfg.signal.framePreambleOrder = 8;           % 255 symbols/bits
     cfg.signal.appendFramePreambleDummyBit = true; % ダミービットを追加して256に
     
@@ -50,6 +50,6 @@ function cfg = getDefaultConfig()
     cfg.hw.pixelMinimumInt8 = int8(-100);        % ピクセルシンボルの最低振幅
     cfg.hw.pixelMaximumInt8 = int8(100);         % ピクセルシンボルの最高振幅
     cfg.hw.awgGranularitySamples = 256;          % M8195Aのセグメント粒度
-    cfg.hw.padWaveformWithLowLevel = false;      % 末尾を低レベルでパディングするか
+    cfg.hw.padWaveformWithLowLevel = true;      % 末尾を低レベルでパディングするか
     
 end

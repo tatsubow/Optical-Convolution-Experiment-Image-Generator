@@ -10,8 +10,8 @@ function exportWaveform(cfg, waveformInt8, waveformUInt8)
     
     %% --- BIN 出力 ---
     if fmt == "bin" || fmt == "both"
-        outputInt8Bin  = fullfile(cfg.io.outputDirectory, "tx_m8195a_waveform_i8.bin");
-        outputUInt8Bin = fullfile(cfg.io.outputDirectory, "tx_m8195a_waveform_u8.bin");
+        outputInt8Bin  = fullfile(cfg.io.outputDirectory, "tx_m8195a_waveform_i8.bin8");
+        outputUInt8Bin = fullfile(cfg.io.outputDirectory, "tx_m8195a_waveform_u8.bin8");
         
         io.writeBinaryVector(outputInt8Bin, waveformInt8, "int8");
         io.writeBinaryVector(outputUInt8Bin, waveformUInt8, "uint8");
